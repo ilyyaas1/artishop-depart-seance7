@@ -34,6 +34,17 @@ describe("Panier – calculerTotal", () => {
     // Assert
     expect(total).to.equal(1000);
   });
+  it("TC07 – applique RAMADAN20 une seule fois si le code est saisi deux fois", () => {
+  // Arrange
+  const panier = [tajines];
+  const options = { ville: "Rabat", codes: ["RAMADAN20", "RAMADAN20"] };
+
+  // Act
+  const total = calculerTotal(panier, options);
+
+  // Assert
+  expect(total).to.equal(435);
+});
     it("applique RAMADAN20 (−20 %)", () => {
       // Arrange : 2 tajines de Safi à 250 MAD
       const tajines = { price: 250, quantity: 2 };
